@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ patient.name }} 상세{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <h1>환자 상세</h1>
+      <p class="muted">{{ patient.name }} · 환자 ID {{ patient.id }}</p>
+    </div>
+    <div class="actions">
+      <a class="button-link secondary" href="/dashboard/patients/{{ patient.id }}/edit">환자 정보 수정</a>
+      <form method="post" action="/dashboard/patients/{{ patient.id }}/archive">
+        <button class="danger-button" type="submit">환자 보관</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="record-layout">
+  <div class="card">
+    <h1>환자 정보</h1>
+    <p>이름: {{ patient.name }}</p>
+    <p>환자 ID: {{ patient.id }}</p>
+    <p>등록일: {{ patient.created_at }}</p>
+    <p>메모: {{ patient.memo or "-" }}</p>
+  </div>
+  <div class="card">
+    <h1>수행 기록 제출 API</h1>
+    <p class="muted">Android 앱은 게임 종료 후 아래 REST API로 수행 데이터를 제출합니다.</p>
+    <code>POST /patients/{{ patient.id }}/records</code>
+  </div>
+</section>
+
+<section class="section">
+  <h1>수행 기록 목록</h1>
+  <div class="table">
+    <div class="row record-row head">
+      <span>기록 ID</span><span>제출일</span><span>상태</span><span>게임 점수</span><span>피드백</span>
+    </div>
+    {% for record in records %}
+      <a class="row record-row" href="/dashboard/records/{{ record.id }}">
+        <span>{{ record.id[:8] }}</span>
+        <span>{{ record.submitted_at }}</span>
+        <span>{{ status_label(record.status) }}</span>
+        <span>{{ record_score(record) }}</span>
+        <span>{{ "있음" if record.feedback else "없음" }}</span>
+      </a>
+    {% else %}
+      <div class="empty">이 환자의 수행 기록이 없습니다.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

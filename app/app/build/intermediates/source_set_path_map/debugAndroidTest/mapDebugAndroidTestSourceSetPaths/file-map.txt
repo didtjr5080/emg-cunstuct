@@ -1,0 +1,4 @@
+com.example.emgrehabgame.test.app-androidTest-0 D:\Develop\emg construct\app\app\build\generated\res\resValues\androidTest\debug
+com.example.emgrehabgame.test.app-mergeDebugAndroidTestResources-1 D:\Develop\emg construct\app\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.example.emgrehabgame.test.app-mergeDebugAndroidTestResources-2 D:\Develop\emg construct\app\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.example.emgrehabgame.test.app-debugAndroidTest-3 D:\Develop\emg construct\app\app\build\intermediates\merged_res\debugAndroidTest\mergeDebugAndroidTestResources

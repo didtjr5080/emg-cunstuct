@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% set feedback = record.feedback[0] if record.feedback else none %}
+{% block title %}수행 기록 상세 {{ record.id[:8] }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <h1>수행 기록 상세</h1>
+      <p class="muted">기록 ID {{ record.id[:8] }} · 환자 {{ record.patient.name }} · {{ status_label(record.status) }}</p>
+    </div>
+    <a class="button-link secondary" href="/dashboard/patients/{{ record.patient_id }}">환자 상세</a>
+  </div>
+</section>
+
+<section class="metrics">
+  <article class="metric"><span>Hit</span><strong>{{ record.summary.hit_count if record.summary else 0 }}</strong></article>
+  <article class="metric"><span>Miss</span><strong>{{ record.summary.miss_count if record.summary else 0 }}</strong></article>
+  <article class="metric"><span>Hit Rate</span><strong>{{ "%.2f"|format(record.summary.hit_rate or 0) if record.summary else "0.00" }}</strong></article>
+  <article class="metric"><span>게임 점수</span><strong>{{ record_score(record) }}</strong></article>
+</section>
+
+<section class="record-layout">
+  <div class="plot">
+    <h1>제출 영상</h1>
+    {% if record.video_path %}
+      <video class="record-video" controls src="{{ record.video_path }}"></video>
+      <p class="muted">{{ record.video_path }}</p>
+    {% else %}
+      <div class="empty">제출된 영상이 없습니다.</div>
+    {% endif %}
+  </div>
+  <div class="side-panel">
+    <h1>수행 요약</h1>
+    {% if record.summary %}
+      <div class="summary vertical">
+        <span>수행 시간 {{ "%.1f"|format(record.duration_sec) }}s</span>
+        <span>평균 EMG {{ "%.3f"|format(record.summary.avg_emg or 0) }}</span>
+        <span>최대 EMG {{ "%.3f"|format(record.summary.max_emg or 0) }}</span>
+        <span>평균 반응 시간 {{ "%.1f"|format(record.summary.avg_reaction_time_ms or 0) }}ms</span>
+      </div>
+    {% else %}
+      <div class="empty">요약 데이터가 없습니다.</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="charts">
+  <div class="plot">
+    <h1>EMG 그래프</h1>
+    <canvas id="emgChart" width="900" height="260"></canvas>
+  </div>
+  <div class="plot">
+    <h1>손 움직임 경로</h1>
+    <canvas id="handPath" width="420" height="420"></canvas>
+  </div>
+</section>
+
+<section class="section">
+  <h1>피드백 작성/수정</h1>
+  {% if feedback %}
+    <div class="card">
+      <h2>{{ feedback.doctor_name }}</h2>
+      <p>{{ feedback.comment }}</p>
+      {% if feedback.recommendation %}
+        <p class="muted">{{ feedback.recommendation }}</p>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <form class="feedback-form" method="post" action="/dashboard/records/{{ record.id }}/feedback">
+    <input name="doctor_name" placeholder="의사 이름" value="{{ feedback.doctor_name if feedback else '' }}" required>
+    <textarea name="comment" placeholder="피드백" required>{{ feedback.comment if feedback else '' }}</textarea>
+    <textarea name="recommendation" placeholder="권장 사항">{{ feedback.recommendation if feedback else '' }}</textarea>
+    <button type="submit">피드백 저장</button>
+  </form>
+</section>
+
+<script>
+  window.EMG_SAMPLES = {{ emg_samples_json | tojson }};
+  window.HAND_SAMPLES = {{ hand_samples_json | tojson }};
+</script>
+<script src="/static/record_detail.js"></script>
+{% endblock %}

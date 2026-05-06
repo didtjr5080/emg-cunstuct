@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}환자 관리{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="section-header">
+    <div>
+      <h1>재활 수행 기록 검토</h1>
+      <p class="muted">Android 앱에서 제출된 재활 게임 수행 기록과 의사 피드백을 관리합니다.</p>
+    </div>
+    <a class="button-link" href="/dashboard/patients/new">환자 등록</a>
+  </div>
+</section>
+
+<section class="section">
+  <h1>환자 목록</h1>
+  <div class="grid">
+    {% for patient in patients %}
+      <a class="card patient-card" href="/dashboard/patients/{{ patient.id }}">
+        <h2>{{ patient.name }}</h2>
+        <p>환자 ID {{ patient.id }}</p>
+        {% if patient.memo %}<p>{{ patient.memo }}</p>{% endif %}
+      </a>
+    {% else %}
+      <div class="empty">등록된 환자가 없습니다.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h1>검토 대기 제출 기록</h1>
+  <div class="table">
+    <div class="row record-row head">
+      <span>기록 ID</span><span>환자</span><span>제출일</span><span>상태</span><span>점수</span><span>피드백</span>
+    </div>
+    {% for record in pending_records %}
+      <a class="row record-row" href="/dashboard/records/{{ record.id }}">
+        <span>{{ record.id[:8] }}</span>
+        <span>{{ record.patient.name if record.patient else record.patient_id }}</span>
+        <span>{{ record.submitted_at }}</span>
+        <span>{{ status_label(record.status) }}</span>
+        <span>{{ record_score(record) }}</span>
+        <span>{{ "있음" if record.feedback else "없음" }}</span>
+      </a>
+    {% else %}
+      <div class="empty">검토 대기 중인 수행 기록이 없습니다.</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="section">
+  <h1>전체 수행 기록</h1>
+  <div class="table">
+    <div class="row record-row head">
+      <span>기록 ID</span><span>환자</span><span>제출일</span><span>상태</span><span>점수</span><span>피드백</span>
+    </div>
+    {% for record in records %}
+      <a class="row record-row" href="/dashboard/records/{{ record.id }}">
+        <span>{{ record.id[:8] }}</span>
+        <span>{{ record.patient.name if record.patient else record.patient_id }}</span>
+        <span>{{ record.submitted_at }}</span>
+        <span>{{ status_label(record.status) }}</span>
+        <span>{{ record_score(record) }}</span>
+        <span>{{ "있음" if record.feedback else "없음" }}</span>
+      </a>
+    {% else %}
+      <div class="empty">제출된 수행 기록이 없습니다.</div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}환자 {{ "수정" if patient else "등록" }}{% endblock %}
+{% block content %}
+<section class="section">
+  <h1>환자 {{ "수정" if patient else "등록" }}</h1>
+  <form class="feedback-form" method="post" action="{{ action }}">
+    <input name="name" placeholder="환자 이름" value="{{ patient.name if patient else '' }}" required>
+    <textarea name="memo" placeholder="메모">{{ patient.memo if patient and patient.memo else '' }}</textarea>
+    <button type="submit">저장</button>
+  </form>
+</section>
+{% endblock %}

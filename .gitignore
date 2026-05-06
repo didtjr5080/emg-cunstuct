@@ -1,0 +1,27 @@
+.env
+secrets/
+*.json
+media/
+
+!.env.example
+!secrets/README.md
+
+# Java / Android memory dumps
+*.hprof
+java_pid*.hprof
+
+# Logs
+*.log
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Build outputs
+.gradle/
+build/
+app/build/
+
+# Local temp
+.tmp/
+tmp/
